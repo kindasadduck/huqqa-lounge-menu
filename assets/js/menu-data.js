@@ -327,7 +327,6 @@ window.MENU = {
         {
           title: ["Cakes & pastries", "Pastalar"],
           items: [
-            i(["Tiramisu", "Tiramisu"], "$8.99", "tiramisu", ["Coffee-soaked ladyfingers, mascarpone cream and cocoa.", "Kahveye batırılmış kedi dili, mascarpone kreması ve kakao."]),
             i(["Cheesecake", "Cheesecake"], "$8.99", "cheesecake", ["Classic creamy cheesecake.", "Klasik kremalı cheesecake."]),
             i(["Chocolate Layer Cake", "Çikolatalı Pasta"], "$10.00", "chocolate-layer-cake", ["Moist chocolate sponge layers with chocolate cream and glossy chocolate ganache.", "Nemli çikolatalı kek katları, çikolata kreması ve parlak çikolata ganajıyla."]),
             i(["Red Velvet Cake", "Red Velvet Pasta"], "$10.00", "red-velvet-cake", ["Red sponge layers with light cream, piped cream and red sauce.", "Kırmızı kek katları, hafif krema, sıkma krema ve kırmızı sos ile."]),
