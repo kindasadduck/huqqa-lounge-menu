@@ -406,29 +406,26 @@ window.MENU = {
           items: [
             d(["Fresh Squeezed Lemonade", "Taze Limonata"], "$9.90", "fresh-squeezed-lemonade"),
             d(["Fresh Orange Juice", "Taze Portakal Suyu"], "$9.90", "fresh-orange-juice"),
-            d(["Smoothie", "Smoothie"], "$8.90", "smoothie-mango", {
+            d(["Smoothie", "Smoothie"], "$8.50", "smoothie-mango", {
               flavors: [["Mango", "Mango"], ["Peach", "Şeftali"], ["Strawberry", "Çilek"], ["Banana", "Muz"], ["Lemon Mint", "Limon Nane"], ["Coffee", "Kahve"]],
               v: variants(["Mango", "Peach", "Strawberry", "Banana", "Lemon Mint", "Coffee"], "smoothie-") }),
             d(["Milkshake", "Milkshake"], "$10.90", "milkshake-oreo", {
               flavors: [["Oreo", "Oreo"], ["Nutella", "Nutella"], ["Chocolate", "Çikolata"], ["Strawberry", "Çilek"], ["Vanilla", "Vanilya"]],
               v: variants(["Oreo", "Nutella", "Chocolate", "Strawberry", "Vanilla"], "milkshake-") }),
-            d(["Mocktail", "Mocktail"], "$9.90", "mocktail-strawberry-kiss", {
-              flavors: [["Strawberry Kiss", "Strawberry Kiss"], ["Mango Melody", "Mango Melody"], ["Citrus Breeze", "Citrus Breeze"]],
-              v: variants(["Strawberry Kiss", "Mango Melody", "Citrus Breeze"], "mocktail-") }),
           ],
         },
         {
           title: ["Signature zero-proof", "Özel alkolsüz kokteyller"],
           rail: true,
           items: [
-            d(["Mojito", "Mojito"], "$8.90", "mojito", { desc: ["Lime and fresh mint.", "Misket limonu ve taze nane."] }),
-            d(["Matcha", "Matcha"], "$8.90", "matcha", { desc: ["Matcha tea, celery stalk and lemon.", "Matcha çayı, kereviz sapı ve limon."] }),
-            d(["Pome Coco", "Pome Coco"], "$8.90", "pome-coco", { desc: ["Pomegranate, coconut cordial, lemon and chocolate tincture.", "Nar, hindistan cevizi şurubu, limon ve çikolata esansı."] }),
-            d(["Tropical Martini", "Tropical Martini"], "$8.90", "tropical-martini", { desc: ["Mango, passion fruit, pineapple and sea salt.", "Mango, çarkıfelek, ananas ve deniz tuzu."] }),
-            d(["Chili Passion", "Chili Passion"], "$8.90", "chili-passion", { desc: ["Passion fruit, orange, lemon and chili pepper.", "Çarkıfelek, portakal, limon ve acı biber."] }),
-            d(["Margarita", "Margarita"], "$8.90", "margarita", { desc: ["Lime, agave and sea salt. Alcohol-free.", "Misket limonu, agave ve deniz tuzu. Alkolsüz."] }),
-            d(["Satsuma Sorrel", "Satsuma Sorrel"], "$8.90", "satsuma-sorrel", { desc: ["Satsuma, lemon, sorrel and green apple.", "Satsuma mandalina, limon, kuzukulağı ve yeşil elma."] }),
-            d(["Berry Berry", "Berry Berry"], "$8.90", "berry-berry", { desc: ["Raspberry, blackberry, blueberry and wild strawberry.", "Ahududu, böğürtlen, yaban mersini ve yaban çileği."] }),
+            d(["Mojito", "Mojito"], "$8.50", "mojito", { desc: ["Lime and fresh mint.", "Misket limonu ve taze nane."] }),
+            d(["Matcha", "Matcha"], "$8.50", "matcha", { desc: ["Matcha tea, celery stalk and lemon.", "Matcha çayı, kereviz sapı ve limon."] }),
+            d(["Pome Coco", "Pome Coco"], "$8.50", "pome-coco", { desc: ["Pomegranate, coconut cordial, lemon and chocolate tincture.", "Nar, hindistan cevizi şurubu, limon ve çikolata esansı."] }),
+            d(["Tropical Martini", "Tropical Martini"], "$8.50", "tropical-martini", { desc: ["Mango, passion fruit, pineapple and sea salt.", "Mango, çarkıfelek, ananas ve deniz tuzu."] }),
+            d(["Chili Passion", "Chili Passion"], "$8.50", "chili-passion", { desc: ["Passion fruit, orange, lemon and chili pepper.", "Çarkıfelek, portakal, limon ve acı biber."] }),
+            d(["Margarita", "Margarita"], "$8.50", "margarita", { desc: ["Lime, agave and sea salt. Alcohol-free.", "Misket limonu, agave ve deniz tuzu. Alkolsüz."] }),
+            d(["Satsuma Sorrel", "Satsuma Sorrel"], "$8.50", "satsuma-sorrel", { desc: ["Satsuma, lemon, sorrel and green apple.", "Satsuma mandalina, limon, kuzukulağı ve yeşil elma."] }),
+            d(["Berry Berry", "Berry Berry"], "$8.50", "berry-berry", { desc: ["Raspberry, blackberry, blueberry and wild strawberry.", "Ahududu, böğürtlen, yaban mersini ve yaban çileği."] }),
           ],
         },
         {
