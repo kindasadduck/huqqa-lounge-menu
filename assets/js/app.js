@@ -1027,7 +1027,7 @@
     [["grill", "Chicken Shish Kebab"], ["drinks", "Tropical Martini"]],
     [["pasta", "Mantı"], ["drinks", "Turkish Gazoz"]],
     [["sandwiches", "Huqqa Special Burger"], ["drinks", "Fresh Orange Juice"]],
-    [["appetizers", "Liver"], ["drinks", "Şalgam"]],
+    [["grill", "Liver Shish Kebab"], ["drinks", "Şalgam"]],
     [["appetizers", "Cacık (Tzatziki)"], ["oven", / Pide$/]],
     [["hookah"], ["drinks", "Smoothie", { flavor: "Lemon Mint" }]],
     [["pasta", "Chicken Alfredo"], ["drinks", "Margarita"]],
