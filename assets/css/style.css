@@ -466,7 +466,7 @@ body:not(.hh) .hh-on, body.hh .hh-off { display: none; }
 .age-badge { display: inline-block; padding: 0 6px; line-height: 1.5; border-radius: 6px; border: 1px solid var(--gold-line); color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 0.02em; }
 
 /* Search ---------------------------------------------------------------- */
-body.searching .deck, body.searching .best-legend, body.searching .rail:not(.drail), body.searching .drail > [aria-hidden="true"], body.searching .hero, body.searching .lucky-row, body.searching .wifi-panel, body.searching .kitchen, body.searching #featured { display: none; }
+body.searching .deck, body.searching .best-legend, body.searching .rail:not(.drail), body.searching .drail > [aria-hidden="true"], body.searching .hero, body.searching .wifi-panel, body.searching .kitchen, body.searching #featured { display: none; }
 .empty-state { padding: 60px var(--gutter); text-align: center; color: var(--muted); }
 
 /* Footer ---------------------------------------------------------------- */
@@ -664,9 +664,12 @@ body.searching .deck, body.searching .best-legend, body.searching .rail:not(.dra
 .specials-today { color: var(--gold); font-size: 10px; font-weight: 600; border: 1px solid var(--gold-line); border-radius: 999px; padding: 2px 6px; }
 .specials-primary { width: 100%; min-height: 48px; margin-top: 24px; border: 1px solid var(--gold); border-radius: 999px; background: var(--gold); color: #1c1609; font-weight: 600; }
 /* "Have you tried?" suggestion: one dish, or two that go together side by side. */
-.lucky-row { padding: 14px var(--gutter) 0; }
-.lucky-btn { width: 100%; max-width: 480px; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--gold-line); border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 14px; font-weight: 600; transition: background 0.25s, color 0.25s; }
-.lucky-btn svg, .try-again svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.hero-main { min-width: 0; }
+.lucky-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 6px 12px; border: 1px solid var(--gold-line); border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 12px; font-weight: 600; white-space: nowrap; transition: background 0.25s, color 0.25s; }
+@media (max-width: 379px) { .lucky-btn { padding: 6px 10px; gap: 5px; font-size: 11px; } }
+.lucky-btn::after { content: ""; position: absolute; inset: -8px 0; } /* 44px tap height */
+.lucky-btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.try-again svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .try-again { width: 100%; min-height: 44px; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: none; color: var(--gold); font-size: 13px; font-weight: 600; }
 @media (hover: hover) { .lucky-btn:hover { background: var(--gold); color: #1c1609; } }
 .try-sheet h2 { font-size: 26px; }

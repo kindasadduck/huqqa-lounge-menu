@@ -457,14 +457,16 @@
 
   const hero = () => `
     <div class="hero">
-      <h1>${L(UI.ourMenu)}</h1>
+      <div class="hero-main">
+        <h1>${L(UI.ourMenu)}</h1>
+        <button type="button" class="lucky-btn" aria-haspopup="dialog" aria-controls="trySheet">${ICON.dice}${esc(L(UI.lucky))}</button>
+      </div>
       <div class="hero-side">
         <span class="halal">${ICON.check}${esc(L(UI.halal))}</span>
         <button type="button" class="wifi-btn" aria-expanded="false" aria-controls="wifiPanel">${ICON.wifi}${esc(L(UI.wifi))}</button>
       </div>
     </div>
-    ${wifiPanel(M.info.wifi)}
-    <div class="lucky-row"><button type="button" class="lucky-btn" aria-haspopup="dialog" aria-controls="trySheet">${ICON.dice}${esc(L(UI.lucky))}</button></div>`;
+    ${wifiPanel(M.info.wifi)}`;
 
   const vegLegend = () => `<li class="veg-legend"><span class="veg" aria-hidden="true">V</span> ${esc(L(UI.vegetarian))}</li>`;
   const footer = () => `
