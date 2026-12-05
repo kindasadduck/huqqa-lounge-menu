@@ -17,6 +17,7 @@
     bestSeller: ["Best seller", "Çok satan"],
     bestLegend: ["Best sellers: what guests order most", "Çok satanlar: en çok sipariş edilenler"],
     featuredTag: ["House favorites", "Favoriler"],
+    lucky: ["I'm feeling lucky", "Kendimi şanslı hissediyorum"],
     bestSellers: ["Best sellers", "Çok satanlar"],
     details: ["Details", "Detaylar"],
     search: ["Search", "Ara"],
@@ -59,6 +60,7 @@
   };
 
   const ICON = {
+    dice: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
     check: '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
     chevron: '<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
     hot: '<svg viewBox="0 0 24 24"><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4M16 3c-1 1.5 1 2.5 0 4M4 10h14v4a6 6 0 01-6 6h-2a6 6 0 01-6-6v-4zM18 11h1a2 2 0 010 4h-1"/></svg>',
@@ -461,7 +463,8 @@
         <button type="button" class="wifi-btn" aria-expanded="false" aria-controls="wifiPanel">${ICON.wifi}${esc(L(UI.wifi))}</button>
       </div>
     </div>
-    ${wifiPanel(M.info.wifi)}`;
+    ${wifiPanel(M.info.wifi)}
+    <div class="lucky-row"><button type="button" class="lucky-btn" aria-haspopup="dialog" aria-controls="trySheet">${ICON.dice}${esc(L(UI.lucky))}</button></div>`;
 
   const vegLegend = () => `<li class="veg-legend"><span class="veg" aria-hidden="true">V</span> ${esc(L(UI.vegetarian))}</li>`;
   const footer = () => `
@@ -490,6 +493,7 @@
   function render() {
     if (flavorSheet.open) closeFlavor(true); // language/live overlay refresh: never retain stale details
     if (specialsModal.sheet.open) specialsModal.close(true);
+    if (tryModal.sheet.open) tryModal.close(true);
     updateSpecialsTab();
     document.documentElement.lang = lang;
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
@@ -961,12 +965,15 @@
   // ---- daily specials (restaurant business date, not the device timezone) ----
   const DAYS = [["Sunday", "Pazar"], ["Monday", "Pazartesi"], ["Tuesday", "Salı"], ["Wednesday", "Çarşamba"], ["Thursday", "Perşembe"], ["Friday", "Cuma"], ["Saturday", "Cumartesi"]];
   const SHORT_DAYS = [["Sun", "Paz"], ["Mon", "Pzt"], ["Tue", "Sal"], ["Wed", "Çar"], ["Thu", "Per"], ["Fri", "Cum"], ["Sat", "Cmt"]];
-  function businessDay() {
+  function clockNow() {
     const host = location.hostname;
     const local = host === "localhost" || host === "127.0.0.1" || /^10\.(?:\d{1,3}\.){2}\d{1,3}$/.test(host) || /^192\.168\.\d{1,3}\.\d{1,3}$/.test(host) || /^172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}$/.test(host);
     const override = local && new URLSearchParams(location.search).get("now");
     const parsed = override ? new Date(override) : null;
-    const now = parsed && Number.isFinite(parsed.getTime()) ? parsed : new Date();
+    return parsed && Number.isFinite(parsed.getTime()) ? parsed : new Date();
+  }
+  function businessDay() {
+    const now = clockNow();
     const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
       timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "numeric", hourCycle: "h23",
     }).formatToParts(now).map((p) => [p.type, p.value]));
@@ -1008,15 +1015,98 @@
       </section>
       <button type="button" class="specials-primary" data-sheet-close>${esc(L(["See the menu", "Menüye geç"]))}</button>
     `, $("#specialsTab"));
-    try { localStorage.setItem("hq-specials-seen", businessDay().key); } catch (_) {}
   }
-  let specialsAttempted = false;
-  function autoSpecials() {
-    if (specialsAttempted || location.hash || !specialsState().lead) return;
-    try { if (localStorage.getItem("hq-specials-seen") === businessDay().key) return; } catch (_) {}
+
+  // ---- "Have you tried?" suggestion: opens once per business day per device ----
+  // Pairs chosen by Can, shown left + right in this order. An entry is [sectionId, English name, opts];
+  // a RegExp name picks a random matching item of that section (any pide), opts.flavor shows one flavor
+  // of a drink, opts.note adds a line under the card; ["hookah"] is the hookah itself.
+  const TRY_PAIRS = [
+    [["oven", "Lahmacun"], ["drinks", "Ayran"]],
+    [["appetizers", "Lentil Soup", { note: ["Ask your server about today's soup.", "Günün çorbası için garsonunuza sorun."] }], ["grill", "Huqqa Mix Kebab"]],
+    [["grill", "Chicken Shish Kebab"], ["drinks", "Tropical Martini"]],
+    [["pasta", "Mantı"], ["drinks", "Turkish Gazoz"]],
+    [["sandwiches", "Huqqa Special Burger"], ["drinks", "Fresh Orange Juice"]],
+    [["appetizers", "Liver"], ["drinks", "Şalgam"]],
+    [["appetizers", "Cacık (Tzatziki)"], ["oven", / Pide$/]],
+    [["hookah"], ["drinks", "Smoothie", { flavor: "Lemon Mint" }]],
+    [["pasta", "Chicken Alfredo"], ["drinks", "Margarita"]],
+  ];
+  const tryModal = createSheet("trySheet", "tryTitle", "try-sheet");
+  let tryTrigger = null;
+  function tryItem([sid, name, opts = {}]) {
+    const s = M.sections.find((x) => x.id === sid);
+    if (!s) return null;
+    if (sid === "hookah") {
+      const t = s.tiers && s.tiers[0];
+      return t ? { sid, name: s.title, img: "hookah", priceL: [`From ${t.price}`, `${t.price}'dan itibaren`] } : null;
+    }
+    const ok = (x) => x && x.img && !x.unavailable; // hidden, greyed out or no photo: skip
+    const matches = name instanceof RegExp ? s.groups.flatMap((g) => g.items).filter((x) => name.test((x._baseName || x.name)[0]) && ok(x)) : [(findItem(sid, name) || [])[0]];
+    const it = matches[Math.floor(Math.random() * matches.length)];
+    if (!ok(it)) return null;
+    const { flavor, note } = opts;
+    if (!flavor) return { ...it, sid, note };
+    const f = (it.flavors || []).find((x) => x[0] === flavor);
+    return f ? { ...it, sid, note, name: [`${f[0]} ${it.name[0]}`, `${f[1]} ${it.name[1]}`], img: (it.v && it.v[flavor]) || it.img } : null;
+  }
+  // Auto pop-up: one of the pairs. Lucky button: a pair or a single favorite (Featured + best-seller rails).
+  // Breakfast only until 2:30 PM; once the kitchen has closed, only drinks and hookah (Virginia time).
+  function tryPick(lucky) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23",
+    }).formatToParts(clockNow()).map((p) => [p.type, p.value]));
+    const mins = +parts.hour * 60 + +parts.minute, k = M.info.kitchen;
+    let day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday), late = mins;
+    if (+parts.hour < 6) { day = (day + 6) % 7; late += 24 * 60; } // after midnight still belongs to the evening before
+    const kitchenOpen = !k || late < k.closes[day] * 60 - 60;
+    const morning = mins >= 6 * 60 && mins < 14 * 60 + 30;
+    const usable = (it) => it && (kitchenOpen || it.sid === "drinks" || it.sid === "hookah") && (morning || it.sid !== "breakfast");
+    const pairs = TRY_PAIRS.map((pair) => pair.map(tryItem)).filter((pair) => pair.every(usable));
+    const loved = [...new Set(M.featured.concat(M.sections.flatMap((s) => (s.carousel || []).map((n) => [s.id, n]))).map((r) => r.join("\n")))]
+      .map((r) => tryItem(r.split("\n"))).filter(usable).map((it) => [it]);
+    const kinds = (lucky ? [pairs, loved] : pairs.length ? [pairs] : [loved]).filter((list) => list.length);
+    if (!kinds.length) return [];
+    let last = [];
+    try { last = JSON.parse(localStorage.getItem("hq-try-last")) || []; } catch (_) {}
+    const any = (list) => list[Math.floor(Math.random() * list.length)];
+    let picks = [];
+    for (let n = 0; n < 8; n++) { // a few tries so the next one is something new
+      picks = any(any(kinds));
+      if (!picks.some((it) => last.includes(it.name[0]))) break;
+    }
+    try { localStorage.setItem("hq-try-last", JSON.stringify(picks.map((it) => it.name[0]))); } catch (_) {}
+    return picks;
+  }
+  function openTry(lucky, trigger) {
+    const picks = tryPick(lucky);
+    if (!picks.length) return;
+    const pair = picks.length > 1;
+    if (trigger) tryTrigger = trigger;
+    tryModal.open(`
+      <div class="flavor-sheet-tier">${esc(L(lucky ? UI.lucky : ["Our suggestion", "Önerimiz"]))}</div>
+      <h2 id="tryTitle">${esc(L(pair ? ["Have you tried these together?", "Bunları birlikte denediniz mi?"] : ["Have you tried this one?", "Bunu denediniz mi?"]))}</h2>
+      <div class="try-items${pair ? " pair" : ""}">${picks.map((it) => `
+        <article class="try-card">
+          <div class="try-photo"><img src="${img(it.img, "md")}" srcset="${img(it.img, "sm")} 320w, ${srcset(it.img)}" sizes="${pair ? "(min-width: 720px) 200px, 45vw" : "(min-width: 720px) 414px, calc(100vw - 48px)"}" alt=""></div>
+          <h3 class="try-name">${esc(L(it.name))}${veg(it)}</h3>
+          <div class="try-price">${esc(it.priceL ? L(it.priceL) : it.price)}</div>
+          ${it.desc ? `<p class="try-desc">${esc(L(it.desc))}</p>` : ""}
+          ${it.note ? `<p class="try-note">${esc(L(it.note))}</p>` : ""}
+        </article>`).join("")}</div>
+      <button type="button" class="specials-primary" data-sheet-close>${esc(L(["See the menu", "Menüye geç"]))}</button>
+      ${lucky ? `<button type="button" class="try-again" data-try-again>${ICON.dice}${esc(L(["Roll again", "Bir daha dene"]))}</button>` : ""}
+    `, tryTrigger);
+  }
+  let tryAttempted = false;
+  function autoTry() {
+    const forced = new URLSearchParams(location.search).has("try"); // preview: always open
+    if (tryAttempted || (location.hash && !forced)) return;
+    try { if (!forced && localStorage.getItem("hq-try-seen") === businessDay().key) return; } catch (_) {}
     if ($("dialog[open]") || !lb.hidden || document.body.classList.contains("sec-open") || !$("#searchRow").hidden || document.hidden) return;
-    specialsAttempted = true;
-    openSpecials();
+    tryAttempted = true;
+    openTry(false, null);
+    try { if (tryModal.sheet.open) localStorage.setItem("hq-try-seen", businessDay().key); } catch (_) {}
   }
 
   // ---- search -------------------------------------------------------------
@@ -1075,6 +1165,8 @@
   // ---- events -------------------------------------------------------------
   document.addEventListener("click", (e) => {
     if (e.target.closest("#specialsTab")) { setSecMenu(false); openSpecials(); return; }
+    const lucky = e.target.closest(".lucky-btn, [data-try-again]");
+    if (lucky) { openTry(true, lucky.matches(".lucky-btn") ? lucky : null); return; }
     if (e.target.closest("#burger")) { setSecMenu($("#burger").getAttribute("aria-expanded") !== "true"); return; }
     if (e.target.closest("#secScrim")) { setSecMenu(false, true); return; }
     const tab = e.target.closest(".tab, .mlink");
@@ -1158,7 +1250,7 @@
   });
 
   render();
-  setTimeout(autoSpecials, 700);
+  setTimeout(autoTry, 700);
   requestAnimationFrame((t) => { lastFrame = t; tick(t); });
 
   // ---- live changes from the staff panel ------------------------------------

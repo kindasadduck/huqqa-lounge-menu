@@ -466,7 +466,7 @@ body:not(.hh) .hh-on, body.hh .hh-off { display: none; }
 .age-badge { display: inline-block; padding: 0 6px; line-height: 1.5; border-radius: 6px; border: 1px solid var(--gold-line); color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 0.02em; }
 
 /* Search ---------------------------------------------------------------- */
-body.searching .deck, body.searching .best-legend, body.searching .rail:not(.drail), body.searching .drail > [aria-hidden="true"], body.searching .hero, body.searching .wifi-panel, body.searching .kitchen, body.searching #featured { display: none; }
+body.searching .deck, body.searching .best-legend, body.searching .rail:not(.drail), body.searching .drail > [aria-hidden="true"], body.searching .hero, body.searching .lucky-row, body.searching .wifi-panel, body.searching .kitchen, body.searching #featured { display: none; }
 .empty-state { padding: 60px var(--gutter); text-align: center; color: var(--muted); }
 
 /* Footer ---------------------------------------------------------------- */
@@ -663,6 +663,25 @@ body.searching .deck, body.searching .best-legend, body.searching .rail:not(.dra
 .specials-item { display: flex; align-items: baseline; justify-content: flex-end; gap: 8px; flex-wrap: wrap; text-align: right; }
 .specials-today { color: var(--gold); font-size: 10px; font-weight: 600; border: 1px solid var(--gold-line); border-radius: 999px; padding: 2px 6px; }
 .specials-primary { width: 100%; min-height: 48px; margin-top: 24px; border: 1px solid var(--gold); border-radius: 999px; background: var(--gold); color: #1c1609; font-weight: 600; }
+/* "Have you tried?" suggestion: one dish, or two that go together side by side. */
+.lucky-row { padding: 14px var(--gutter) 0; }
+.lucky-btn { width: 100%; max-width: 480px; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--gold-line); border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 14px; font-weight: 600; transition: background 0.25s, color 0.25s; }
+.lucky-btn svg, .try-again svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.try-again { width: 100%; min-height: 44px; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; background: none; color: var(--gold); font-size: 13px; font-weight: 600; }
+@media (hover: hover) { .lucky-btn:hover { background: var(--gold); color: #1c1609; } }
+.try-sheet h2 { font-size: 26px; }
+.try-items { display: grid; gap: 16px; margin-top: 22px; }
+.try-items.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.try-photo { position: relative; }
+.try-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 16px; }
+.try-items.pair .try-photo img { aspect-ratio: 1; }
+.try-items.pair .try-card:first-child .try-photo::after { content: "+"; position: absolute; z-index: 1; top: 50%; right: -24px; width: 32px; height: 32px; margin-top: -16px; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: #1c1609; font-size: 20px; font-weight: 600; line-height: 1; box-shadow: 0 0 0 4px var(--card); }
+.try-sheet .try-name { margin: 14px 0 0; color: inherit; font: 600 22px/1.25 var(--serif); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
+.try-items.pair .try-name { font-size: 18px; }
+.try-price { margin-top: 4px; color: var(--gold); font-size: 14px; font-weight: 600; }
+.try-desc { margin: 8px 0 0; color: #d9d2c4; font-size: 14px; line-height: 1.55; }
+.try-items.pair .try-desc { font-size: 13px; }
+.try-note { margin: 8px 0 0; color: var(--gold); font-size: 12px; font-style: italic; line-height: 1.5; }
 @media (max-width: 379px) { .specials-tab { padding: 0 11px; gap: 5px; font-size: 12px; } }
 @media (max-width: 339px) { .specials-tab { padding: 0; } .specials-tab-label { display: none; } }
 @media (hover: hover) { .specials-tab:hover { background: #e2bf80; } .specials-primary:hover { background: #e2bf80; } }

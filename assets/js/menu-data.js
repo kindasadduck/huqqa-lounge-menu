@@ -109,7 +109,7 @@ window.MENU = {
         {
           title: ["Soup & cold mezze", "Çorba & soğuk mezeler"],
           items: [
-            v(i(["Mixed Appetizers", "Karışık Meze Tabağı"], "$19.90", "mixed-appetizers", ["Hummus, labneh, muhammara, cacık, falafel (2) and sigara börek (2).", "Humus, labne, muhammara, cacık, falafel (2) ve sigara böreği (2)."])),
+            v(i(["Mixed Appetizers", "Karışık Meze Tabağı"], "$19.90", "mixed-appetizers", ["Hummus, labneh, baba ganoush, cacık, falafel (2) and sigara börek (2).", "Humus, labne, baba ganuş, cacık, falafel (2) ve sigara böreği (2)."])),
             v(i(["Lentil Soup", "Mercimek Çorbası"], "$8.99", "lentil-soup", ["Red lentils, carrots, potatoes, onions and spices.", "Kırmızı mercimek, havuç, patates, soğan ve baharat."])),
             v(i(["Hummus", "Humus"], "$8.50", "hummus", ["Chickpeas, tahini, garlic, olive oil and lemon.", "Nohut, tahin, sarımsak, zeytinyağı ve limon."],
               ["Add chicken or köfte +$7", "Tavuk veya köfte ekle +$7"])),
@@ -436,6 +436,7 @@ window.MENU = {
           rail: true,
           items: [
             d(["Ayran", "Ayran"], "$4.90", "ayran", { desc: ["Bottled.", "Şişe."] }),
+            d(["Şalgam", "Şalgam"], "$4.90", "salgam", { desc: ["Turnip juice, not spicy. Bottled.", "Acısız. Şişe."] }),
             d(["Turkish Gazoz", "Gazoz"], "$3.90", "turkish-gazoz", { flavors: [["Clear", "Sade"], ["Orange", "Portakal"], ["Lemonade", "Limonata"]] }),
             d(["Can Sodas", "Kutu İçecekler"], "$3.25", "can-sodas"),
             d(["Red Bull", "Red Bull"], "$4.90", "redbull", { flavors: [["Original", "Klasik"], ["Sugar Free", "Şekersiz"]] }),
